@@ -13,13 +13,13 @@ const nav=[['prodej','Prodej'],['servis','Servis'],['pujcovna','Půjčovna'],['p
 
 /* levé menu podle značek (jako na manek.cz) */
 const brands=[
- {id:'norton',name:'Norton Clipper',logo:'b-norton',items:[['kotouce-stolove','Diamantové kotouče',[['kotouce-stolove','Pro stolové pily'],['','Pro ruční pily a brusky'],['','Pro obkladače'],['','Pro blokové pily'],['','Pro řezače spár']]],['','Diamantové korunky'],['','Pily pro obkladače'],['','Stolové pily'],['','Řezače spár']]},
- {id:'husqvarna',name:'Husqvarna',logo:'b-husqvarna',items:[['vibracni-pechy','Hutnící technika',[['vibracni-pechy','Vibrační pěchy'],['','Vibrační desky jednosměrné'],['','Vibrační desky reverzní'],['','Vibrační válce']]],['','Zpracování betonu',[['','Ponorné vibrátory'],['','Vibrační lišty']]],['','Stroje pro řezání a vrtání',[['','Rozbrušovací pily'],['','Jádrové vrtání'],['','Řezače spár']]]]},
- {id:'honda',name:'Honda',logo:'b-honda',items:[['elektrocentraly-honda','Elektrocentrály jednofázové'],['','Elektrocentrály třífázové'],['','Motorová kalová čerpadla'],['','Motory Honda']]},
- {id:'medved',name:'Medved',logo:'b-medved',items:[['','Elektrocentrály jednofázové'],['','Elektrocentrály třífázové'],['','Elektrocentrály se svářečkou'],['','Automatické záložní zdroje ATS']]},
- {id:'atlas',name:'Atlas Copco',logo:'b-atlas',items:[['','Mobilní kompresory'],['','Mobilní generátory'],['','Bourací a demoliční technika']]},
- {id:'master',name:'Master',logo:'b-master',items:[['','Odvlhčovače vzduchu'],['','Topidla']]},
- {id:'terma',name:'Terma',logo:'b-terma',items:[['','Zemní protlačovací rakety']]}];
+ {id:'norton',strip:'strip-9',name:'Norton Clipper',logo:'b-norton',items:[['kotouce-stolove','Diamantové kotouče',[['kotouce-stolove','Pro stolové pily'],['','Pro ruční pily a brusky'],['','Pro obkladače'],['','Pro blokové pily'],['','Pro řezače spár']]],['','Diamantové korunky'],['','Pily pro obkladače'],['','Stolové pily'],['','Řezače spár']]},
+ {id:'husqvarna',strip:'strip-7',name:'Husqvarna',logo:'b-husqvarna',items:[['vibracni-pechy','Hutnící technika',[['vibracni-pechy','Vibrační pěchy'],['','Vibrační desky jednosměrné'],['','Vibrační desky reverzní'],['','Vibrační válce']]],['','Zpracování betonu',[['','Ponorné vibrátory'],['','Vibrační lišty']]],['','Stroje pro řezání a vrtání',[['','Rozbrušovací pily'],['','Jádrové vrtání'],['','Řezače spár']]]]},
+ {id:'honda',strip:'strip-4',name:'Honda',logo:'b-honda',items:[['elektrocentraly-honda','Elektrocentrály jednofázové'],['','Elektrocentrály třífázové'],['','Motorová kalová čerpadla'],['','Motory Honda']]},
+ {id:'medved',strip:'strip-3',name:'Medved',logo:'b-medved',items:[['','Elektrocentrály jednofázové'],['','Elektrocentrály třífázové'],['','Elektrocentrály se svářečkou'],['','Automatické záložní zdroje ATS']]},
+ {id:'atlas',strip:'strip-6',name:'Atlas Copco',logo:'b-atlas',items:[['','Mobilní kompresory'],['','Mobilní generátory'],['','Bourací a demoliční technika']]},
+ {id:'master',strip:'strip-1',name:'Master',logo:'b-master',items:[['','Odvlhčovače vzduchu'],['','Topidla']]},
+ {id:'terma',strip:'strip-2',name:'Terma',logo:'b-terma',items:[['','Zemní protlačovací rakety']]}];
 
 /* megamenu Prodej (struktura z kolegova návrhu, fotky z manek.cz) */
 const mega=[

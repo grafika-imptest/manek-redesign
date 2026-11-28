@@ -7,7 +7,7 @@ VIEWS['2']=(()=>{
 const F=D.firm;
 const fx={groups:[],stock:false,max:0,sort:'rec',view:'rows',mat:'',silent:false};
 document.addEventListener('click',e=>{const d=e.target.closest('[data-demo]');if(d&&document.body.dataset.v==='2'){e.preventDefault();toast(`„${esc(d.dataset.demo)}" v ukázce není. Připravené jsou Vibrační pěchy, Diamantové kotouče a Elektrocentrály Honda.`);}});
-const logo=`<a class="logo2" href="#home" aria-label="MANEK stavební stroje – úvod"><b>MANEK</b><span>stavební stroje</span></a>`;
+const logo=`<a class="logo2" href="#home" aria-label="MANEK stavební stroje spol. s r.o. – úvod"><span class="logo2-mark" role="img" aria-label="MANEK stavební stroje spol. s r.o."></span></a>`;
 const catHref=(slug,t)=>slug?`href="#c/${slug}"`:`href="#" data-demo="${esc(t)}"`;
 
 function shell(){
@@ -29,7 +29,7 @@ function shell(){
   <div class="f2-top"><div>${logo.replace('logo2','logo2 light')}<p>Autorizovaný prodej, servis a půjčovna stavebních strojů a mechanizace již ${F.years} let. Olomouc a Brno.</p></div>
   ${F.stores.map(s=>`<div><h3>${s.city}</h3><p>${s.street}<br>${s.zip}</p><p><a href="tel:${s.phone.replace(/\s/g,'')}">${s.phone}</a><br><a href="mailto:${F.email}">${F.email}</a></p></div>`).join('')}
   <div><h3>Nakupování</h3><p><a href="#page/doprava">Doprava a platba</a><br><a href="#page/obchodni-podminky">Obchodní podmínky</a><br><a href="#page/splatky">Nákup na splátky ESSOX</a><br><a href="#page/ochrana-udaju">Ochrana osobních údajů</a></p></div></div>
-  <div class="f2-brands">${D.brands.map(b=>`<span>${b.name}</span>`).join('')}</div>
+  <div class="f2-brands" aria-label="Zastupované značky">${D.brands.map(b=>`<span>${brandImg(b.strip,b.name)}</span>`).join('')}</div>
   <p class="f2-copy">© 2026 MANEK stavební stroje spol. s r.o. · Návrh IMPnet – ukázka, objednávky se neodesílají</p></div></footer>`;
  const mb=$('[data-mega-btn]'),mp=$('.mega2');
  mb.onclick=()=>{mp.hidden=!mp.hidden;mb.setAttribute('aria-expanded',String(!mp.hidden));};
@@ -58,7 +58,7 @@ function home(){const tiles=[['vibracni-pechy','Hutnící technika','mm-pechy','
   <ol>${['Vyberete stroj','Řeknete, co řežete','Zvolíte průměr'].map((t,i)=>`<li><span>${i+1}</span>${t}</li>`).join('')}</ol><p>Ukážeme vám jen kotouče, které na váš stroj a materiál opravdu pasují – i s cenou a dostupností.</p><button class="btn primary" type="button" data-cfg-open>${icon('sliders')} Spustit konfigurátor</button></div></div></section>
  <section class="w2 sec2"><div class="head2"><h2>Oblíbené stroje</h2><a href="#c/vibracni-pechy">Všechny stroje ${icon('arrow')}</a></div><div class="grid2">${top.map(pcard).join('')}</div></section>
  <section class="w2 sec2"><div class="svc2">${[['Servis','Autorizovaný záruční i pozáruční servis Husqvarna, Atlas Copco a motorů HONDA. 15 % sleva na pozáruční práce.','s-servis','servis'],['Půjčovna','Stavební mechanizace, mobilní kompresory a generátory k pronájmu.','s-stavba','pujcovna'],['Použité stroje','Předváděcí a použité stroje s prověřeným technickým stavem.','s-prodejna','pouzite']].map(([t,s,im,k])=>`<a class="svc2-c" href="#page/${k}">${img(im+'-s',t)}<span><b>${t}</b><small>${s}</small><em>${icon('arrow')}</em></span></a>`).join('')}</div></section>
- <section class="brands2"><div class="w2 brands2-in">${D.brands.map(b=>`<span>${brandImg(b.logo,b.name)}<b>${b.name}</b></span>`).join('')}</div></section>
+ <section class="brands2"><div class="w2 brands2-in" aria-label="Zastupované značky">${D.brands.map(b=>`<span>${brandImg(b.strip,b.name)}</span>`).join('')}</div></section>
  ${reviews()}
  <section class="w2 sec2 stores2">${F.stores.map(s=>`<div class="store2"><p class="eyebrow2">Prodejna a servis</p><h3>${s.city}</h3><p>${s.street}, ${s.zip}</p><p class="store2-a"><a class="btn blue sm" href="tel:${s.phone.replace(/\s/g,'')}">${icon('phone')} ${s.phone}</a><a class="btn ghost sm" href="https://www.google.com/maps/search/${encodeURIComponent('MANEK '+s.street+' '+s.zip)}" target="_blank" rel="noopener">${icon('pin')} Navigovat</a></p></div>`).join('')}<div class="store2-img">${img('s-prodejna-s','Prodejna stavebních strojů')}</div></section>`;}
 function reviews(){const R=F.reviews;return `<section class="rev2"><div class="w2 rev2-in"><div class="rev2-score"><p class="eyebrow2">Hodnocení zákazníků</p><div class="rev2-n"><span>${brandImg('heureka','Heureka')}<b>${R.heureka.pct} %</b><small>${R.heureka.count} hodnocení · Ověřeno zákazníky</small></span><span>${brandImg('google','Google')}<b>${R.google.pct} %</b><small>${R.google.count} hodnocení na Google</small></span></div></div>
@@ -173,7 +173,7 @@ function after(R){$('#main').onclick=null;
  if(R.r==='c'&&D.categories[R.id]?.template==='blades'){const box=$('[data-blades]');const redraw=()=>box.innerHTML=bladesList();
   $$('[data-mat]').forEach(b=>b.onclick=()=>{fx.mat=b.dataset.mat;$$('[data-mat]').forEach(x=>x.classList.toggle('on',x===b));redraw();});
   $('[data-silent]').onchange=e=>{fx.silent=e.target.checked;redraw();};}
- const main=$('.pd2-main img');if(main){$$('[data-thumb]').forEach(t=>t.onclick=()=>{main.src=`./assets/m/${t.dataset.thumb}.webp`;$$('[data-thumb]').forEach(x=>x.classList.toggle('on',x===t));});}
+ const main=$('.pd2-main img');if(main){$$('[data-thumb]').forEach(t=>t.onclick=()=>{main.src=`./assets/m/${t.dataset.thumb}.webp?v=${AV}`;$$('[data-thumb]').forEach(x=>x.classList.toggle('on',x===t));});}
  $$('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const el=$('#'+a.dataset.jump);if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-130,behavior:'smooth'});});
  $$('[data-callme]').forEach(b=>b.onclick=()=>toast('V ostré verzi se otevře formulář „Zavolejte mi" – technik se ozve do hodiny.'));
  $$('[data-open-mega]').forEach(a=>a.onclick=e=>{e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('[data-mega-btn]').click(),250);});

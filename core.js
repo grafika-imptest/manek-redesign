@@ -8,7 +8,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const vat=n=>Math.round(n*1.21);
 const kc=n=>new Intl.NumberFormat('cs-CZ').format(Math.round(n))+' Kč';
 const kcOld=n=>new Intl.NumberFormat('de-DE').format(Math.round(n))+',- Kč'; // styl manek.cz: 69.215,- Kč
-const img=(n,alt='',cls='',sizes='')=>`<img src="./assets/m/${n}.webp" alt="${esc(alt)}" ${cls?`class="${cls}"`:''} loading="lazy" decoding="async">`;
+const AV='2';
+const img=(n,alt='',cls='',sizes='')=>`<img src="./assets/m/${n}.webp?v=${AV}" alt="${esc(alt)}" ${cls?`class="${cls}"`:''} loading="lazy" decoding="async">`;
 const brandImg=(n,alt='',cls='')=>`<img src="./assets/brand/${n}.png" alt="${esc(alt)}" ${cls?`class="${cls}"`:''}>`;
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
 const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
