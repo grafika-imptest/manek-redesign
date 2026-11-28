@@ -626,3 +626,16 @@ h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:.005em;line-heig
 .rhero+.crumbs2{margin:14px auto 4px}.rhero+.crumbs2+.sec2,.rhero+.crumbs2+.rent2,.rhero+.crumbs2+section{margin-top:12px}
 @media (max-width:700px){.rhero .w2{padding-top:22px;padding-bottom:18px}.rhero-usp li{font-size:12.5px;padding:6px 10px 6px 6px}.rhero-usp svg{width:24px;height:24px}}
 .rhero~.rcat,.rhero~.rent2{padding-top:8px}
+/* carousel: logo značky bíle, bez rámečku */
+.lgs-white i{background:none!important;box-shadow:none!important;padding:0 0 0 .1em!important;height:auto!important;min-height:0!important}
+.lgs-white img{max-height:.62em!important;min-height:24px;max-width:3.6em!important;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.lgs-white img{max-height:.8em!important;min-height:28px;max-width:4.2em!important}
+/* patička v2: bílá loga bez rámečků */
+.f2-brands span{background:none;border-radius:0;padding:6px 10px;height:64px}
+.f2-brands img{max-height:38px;max-width:150px;opacity:.85;transition:opacity .2s}.f2-brands span:hover img{opacity:1}
+.pay2 li{background:none;border:0;padding:0 6px;height:30px}.pay2 img{max-height:24px;max-width:70px;opacity:.85}.pay2 ul{gap:14px;align-items:center}
+/* široké monitory: obsah od kraje ke kraji jako šablona Brave Shop (bez max. šířky, proměnné odsazení) */
+:root{--pad2:clamp(16px,2.2vw,40px)}
+.w2{max-width:none;padding-left:var(--pad2);padding-right:var(--pad2)}
+@media (min-width:1600px){.grid2{grid-template-columns:repeat(5,minmax(0,1fr))}.rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.rgrid.four{grid-template-columns:repeat(5,minmax(0,1fr))}.arts2{grid-template-columns:repeat(4,minmax(0,1fr))}.cards2:not(.four){grid-template-columns:repeat(3,minmax(0,1fr))}.tiles2{gap:18px}.tile2{min-height:250px}.rcat{grid-template-columns:300px minmax(0,1fr)}.mega2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:2100px){.grid2{grid-template-columns:repeat(6,minmax(0,1fr))}.rgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.rgrid.four{grid-template-columns:repeat(6,minmax(0,1fr))}.arts2{grid-template-columns:repeat(5,minmax(0,1fr))}.tile2{min-height:290px}.tile2 img{height:170px}}

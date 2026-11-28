@@ -8,7 +8,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const vat=n=>Math.round(n*1.21);
 const kc=n=>new Intl.NumberFormat('cs-CZ').format(Math.round(n))+' Kč';
 const kcOld=n=>new Intl.NumberFormat('de-DE').format(Math.round(n))+',- Kč'; // styl manek.cz: 69.215,- Kč
-const AV='9';
+const AV='10';
 const img=(n,alt='',cls='',sizes='')=>`<img src="./assets/m/${n}.webp?v=${AV}" alt="${esc(alt)}" ${cls?`class="${cls}"`:''} loading="lazy" decoding="async">`;
 const brandImg=(n,alt='',cls='')=>`<img src="./assets/brand/${n}.png?v=${AV}" alt="${esc(alt)}" ${cls?`class="${cls}"`:''}>`;
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
@@ -43,15 +43,17 @@ const stars=(n=5)=>`<span class="stars" aria-label="${n} z 5">${Array.from({leng
 /* ---------- patička: doprava po ČR a sociální sítě (obě verze) ---------- */
 const delivBand=(cls)=>`<section class="${cls}"><div class="${cls}-in"><div class="dv-map"><img src="./assets/brand/map-czsk.png?v=${AV}" alt="Mapa České republiky a Slovenska s prodejnami v Olomouci a Brně" class="dv-a"><img src="./assets/brand/map-hover-czsk.png?v=${AV}" alt="" class="dv-b" aria-hidden="true"></div><div class="dv-txt"><b>Dodáváme do celé ČR i na Slovensko</b><span>Produkty skladem <strong>odesíláme do 24 hodin</strong></span></div><ul class="dv-logos" aria-label="Dopravci a platby">${D.firm.carriers.map(([f,t])=>`<li><img src="./assets/brand/${f}.png?v=${AV}" alt="${t}"></li>`).join('')}</ul></div></section>`;
 /* loga značek: rozpoznání značky z textu / obrázku kategorie a vykreslení čipů s logy */
+/* bílé verze log (patička v2, carousel): oficiální SVG, kde existuje a odpovídá logu na manek.cz, jinak bílé PNG z log manek.cz */
+const BRW={husqvarna:'svg/husqvarna-w.svg'};const brandWhite=id=>`./assets/brand/${BRW[id]||BR[id][0]+'-w.png'}?v=${AV}`;
 const BR={husqvarna:['strip-7','Husqvarna'],norton:['strip-9','NORTON Clipper'],honda:['strip-4','HONDA'],medved:['strip-3','MEDVED'],atlas:['strip-6','Atlas Copco'],master:['strip-1','MASTER'],terma:['strip-2','TERMA']};
 const BR_RX=[[/husqvarna|dynapac/i,'husqvarna'],[/norton|clipper/i,'norton'],[/honda/i,'honda'],[/medved/i,'medved'],[/atlas/i,'atlas'],[/\bmaster\b/i,'master'],[/terma/i,'terma']];
 const brandsIn=t=>BR_RX.filter(([r])=>r.test(t||'')).map(([,b])=>b);
 const IMG_BR={'mm-pechy':['husqvarna'],'mm-desky':['husqvarna'],'mm-valce':['husqvarna'],'mm-vibratory':['husqvarna'],'mm-listy':['husqvarna'],'mm-kotouce':['norton','husqvarna'],'mm-korunky':['norton','husqvarna'],'mm-jadrove':['husqvarna'],'mm-pily-obklady':['norton'],'mm-stolove-pily':['norton','husqvarna'],'mm-stolove-husqvarna':['husqvarna'],'mm-rezace-norton':['norton'],'mm-rezace-husqvarna':['husqvarna'],'mm-rozbrusovaci':['husqvarna'],'e-eu22it':['honda','medved'],'e-eu10i':['honda'],'e-eu32i':['honda'],'mm-generatory':['atlas','medved'],'mm-kompresory':['atlas'],'mm-hydr-naradi':['atlas'],'mm-agregaty':['atlas'],'mm-odvlhcovace':['master'],'mm-topidla':['master'],'mm-rakety':['terma']};
 const brandsOfImg=n=>IMG_BR[n]||[];
 const brandsOfP=p=>{const c=D.categories[p.cat];return [...new Set([...(c&&c.brand?[c.brand]:[]),...brandsIn((p.group||'')+' '+(p.type||'')+' '+p.name)])];};
-const logos=(ids,cls='')=>{ids=[...new Set(ids)].filter(i=>BR[i]);return ids.length?`<span class="lgs ${cls}">${ids.map(id=>`<i title="${BR[id][1]}">${brandImg(BR[id][0],BR[id][1])}</i>`).join('')}</span>`:'';};
+const logos=(ids,cls='')=>{ids=[...new Set(ids)].filter(i=>BR[i]);return ids.length?`<span class="lgs ${cls}">${ids.map(id=>`<i title="${BR[id][1]}">${brandImg(BR[id][0]+(/lgs-white/.test(cls)?'-w':''),BR[id][1])}</i>`).join('')}</span>`:'';};
 /* platební možnosti – loga z patičky manek.cz */
-const payLogos=(cls)=>`<div class="${cls}"><small>Platit můžete</small><ul aria-label="Platební možnosti">${[['card-3','VISA'],['card-4','Mastercard'],['card-5','Komerční banka – MojePlatba'],['essox','ESSOX – nákup na splátky']].map(([f,t])=>`<li><img src="./assets/brand/${f}.png?v=${AV}" alt="${t}" title="${t}"></li>`).join('')}</ul></div>`;
+const payLogos=(cls)=>`<div class="${cls}"><small>Platit můžete</small><ul aria-label="Platební možnosti">${(cls==='pay2'?[['svg/visa-w.svg','VISA'],['svg/mastercard-w.svg','Mastercard'],['kb-w.png','Komerční banka – MojePlatba'],['essox-w.png','ESSOX – nákup na splátky']]:[['card-3.png','VISA'],['card-4.png','Mastercard'],['card-5.png','Komerční banka – MojePlatba'],['essox.png','ESSOX – nákup na splátky']]).map(([f,t])=>`<li><img src="./assets/brand/${f}?v=${AV}" alt="${t}" title="${t}"></li>`).join('')}</ul></div>`;
 const socials=(cls)=>`<p class="${cls}">${D.firm.social.map(([t,u,ic])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="MANEK na ${t}"><img src="./assets/brand/${ic}.svg?v=${AV}" alt=""><span>${t}</span></a>`).join('')}</p>`;
 
 /* ---------- verze ---------- */
