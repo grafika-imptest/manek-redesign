@@ -8,7 +8,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const vat=n=>Math.round(n*1.21);
 const kc=n=>new Intl.NumberFormat('cs-CZ').format(Math.round(n))+' Kč';
 const kcOld=n=>new Intl.NumberFormat('de-DE').format(Math.round(n))+',- Kč'; // styl manek.cz: 69.215,- Kč
-const AV='3';
+const AV='4';
 const img=(n,alt='',cls='',sizes='')=>`<img src="./assets/m/${n}.webp?v=${AV}" alt="${esc(alt)}" ${cls?`class="${cls}"`:''} loading="lazy" decoding="async">`;
 const brandImg=(n,alt='',cls='')=>`<img src="./assets/brand/${n}.png?v=${AV}" alt="${esc(alt)}" ${cls?`class="${cls}"`:''}>`;
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
@@ -48,7 +48,7 @@ const qsV=new URLSearchParams(location.search).get('v');
 let VER=qsV==='2'||qsV==='1'?qsV:read('manek-ver','1');
 const VIEWS={};
 const view=()=>VIEWS[VER];
-function setVersion(v){VER=v;save('manek-ver',v);$('#css-v1').disabled=v!=='1';$('#css-v2').disabled=v!=='2';document.body.dataset.v=v;
+function setVersion(v){VER=v;const hs=document.getElementById('hero-switch');if(hs)hs.hidden=true;save('manek-ver',v);$('#css-v1').disabled=v!=='1';$('#css-v2').disabled=v!=='2';document.body.dataset.v=v;
  const u=new URL(location.href);u.searchParams.set('v',v);history.replaceState(null,'',u);mountShell();render();}
 
 /* ---------- košík ---------- */

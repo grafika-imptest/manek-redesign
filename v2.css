@@ -367,3 +367,45 @@ h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:.005em;line-heig
 .soc2 img{width:22px;height:22px;filter:brightness(0) invert(1)}.soc2 a:hover img{filter:none}
 @media (max-width:900px){.deliv2-in{flex-wrap:wrap;gap:18px}.dv-logos{margin:0;padding:0;border:0}.dv-map{width:200px}.deliv2 .dv-txt b{font-size:24px}}
 .dv-txt{flex:1 1 300px;min-width:0}.dv-logos{flex:0 1 auto;justify-content:flex-end}
+
+/* ============ Úvodní banner B: carousel akcí (inspirace dek.cz) ============ */
+.promo2{position:relative;background:var(--navy)}
+.promo2-stage{position:relative;height:clamp(440px,58vh,600px);overflow:hidden}
+.promo2-s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.promo2-s.on{opacity:1;visibility:visible}
+.promo2-s img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.06);transition:transform 7s ease}
+.promo2-s.on img{transform:none}
+.promo2-s:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,16,36,.9) 0%,rgba(6,16,36,.65) 38%,rgba(6,16,36,.05) 70%)}
+.promo2-c{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#fff}
+.promo2-c .eyebrow2{display:inline-block;background:var(--cta);color:var(--cta-ink);padding:6px 12px;border-radius:6px;margin-bottom:16px}
+.promo2-c h2{color:#fff;font-size:clamp(44px,5.6vw,82px);text-transform:uppercase;margin:0 0 14px;max-width:12ch}
+.promo2-c p:not(.eyebrow2){max-width:52ch;font-size:17px;color:#d5deeb;margin:0 0 24px}
+.promo2-s.on .promo2-c>*{animation:cfgIn .7s cubic-bezier(.2,.8,.2,1) backwards}.promo2-s.on .promo2-c>*:nth-child(2){animation-delay:.08s}.promo2-s.on .promo2-c>*:nth-child(3){animation-delay:.16s}.promo2-s.on .promo2-c>*:nth-child(4){animation-delay:.24s}
+.promo2-arr{position:absolute;top:50%;z-index:2;width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);color:#fff;display:grid;place-items:center;transition:background .2s}
+.promo2-arr:hover{background:var(--cta);color:var(--cta-ink)}.promo2-arr svg{width:24px;height:24px}
+.promo2-arr.prev{left:20px}.promo2-arr.prev svg{transform:rotate(180deg)}.promo2-arr.next{right:20px}
+.promo2-tabs{background:#fff;border-bottom:1px solid var(--line)}
+.promo2-tabs-in{position:relative;display:grid;grid-template-columns:repeat(4,1fr)}
+.promo2-tabs button{position:relative;border:0;background:#fff;padding:22px 14px;font-weight:600;font-size:15px;color:var(--muted);border-right:1px solid var(--line);transition:background .2s,color .2s}
+.promo2-tabs button:first-child{border-left:1px solid var(--line)}
+.promo2-tabs button:hover{color:var(--brand-ink);background:var(--soft)}
+.promo2-tabs button.on{background:var(--soft);color:var(--brand-ink);font-weight:800}
+.promo2-tabs i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--cta);transform:scaleX(0);transform-origin:left}
+.promo2-tabs button.on i{transform:scaleX(1)}
+.promo2-tabs button.run i{animation:promoBar 6.5s linear forwards}.promo2-tabs button.paused i{animation-play-state:paused}
+@keyframes promoBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.promo2-tabs small{position:absolute;right:28px;top:-26px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.6)}
+/* přepínač úvodního banneru (nad přepínačem verzí) */
+#hero-switch{position:fixed;left:16px;bottom:76px;z-index:85;display:flex;align-items:center;gap:4px;padding:4px 4px 4px 12px;background:#fff;color:#0c1a33;border:1px solid var(--line-2);border-radius:99px;box-shadow:0 12px 28px -14px rgba(0,0,0,.45);font-family:'Inter',system-ui,sans-serif}
+#hero-switch>span{font-size:10.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-right:6px}
+#hero-switch button{border:0;background:none;border-radius:99px;padding:5px 12px;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;color:var(--muted)}
+#hero-switch button b{font-size:12.5px}#hero-switch button small{font-size:10px}
+#hero-switch button.on{background:var(--cta);color:var(--cta-ink)}
+@media (max-width:900px){.promo2-stage{height:520px}.promo2-s:after{background:linear-gradient(0deg,rgba(6,16,36,.92) 30%,rgba(6,16,36,.25) 100%)}.promo2-c{justify-content:flex-end;padding-bottom:34px}.promo2-c p:not(.eyebrow2){font-size:15px}
+ .promo2-arr{display:none}.promo2-tabs-in{grid-template-columns:repeat(4,minmax(140px,1fr));overflow-x:auto;padding:0;scrollbar-width:none}.promo2-tabs button{padding:16px 12px;font-size:13px}.promo2-tabs small{display:none}
+ #hero-switch{bottom:66px;left:10px}#hero-switch>span,#hero-switch small{display:none}}
+.promo2-s.half{background:radial-gradient(circle at 30% 50%,#14336b,var(--navy) 70%)}
+.promo2-s.half img{left:auto;right:0;width:62%;object-position:center}
+.promo2-s.half:after{background:linear-gradient(90deg,var(--navy) 36%,rgba(10,26,54,.4) 46%,rgba(10,26,54,0) 60%)}
+@media (max-width:900px){.promo2-s.half img{width:100%;height:60%;top:0}.promo2-s.half:after{background:linear-gradient(0deg,var(--navy) 42%,rgba(10,26,54,0) 70%)}}
+.promo2-arr{top:auto;bottom:26px;margin-top:0}.promo2-arr.prev{left:auto;right:86px}.promo2-arr.next{right:24px}.promo2-tabs small{top:-22px;right:150px}
