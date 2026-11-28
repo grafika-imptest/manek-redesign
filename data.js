@@ -4,6 +4,8 @@
    ===================================================================== */
 window.MANEK=(()=>{
 const firm={name:'MANEK stavební stroje spol. s r.o.',years:33,email:'info@manek.cz',
+ social:[['Facebook','https://www.facebook.com/Manek-stavebn%C3%AD-stroje-154607178413819/','fb'],['YouTube','https://www.youtube.com/user/manekstavebnistroje/','yt']],
+ carriers:[['card-1','PPL'],['card-2','TOPTRANS'],['card-3','Visa'],['card-4','Mastercard'],['card-5','Komerční banka']],
  stores:[{city:'Olomouc',street:'Přerovská 68',zip:'779 00 Olomouc',phone:'776 195 303',phone2:'585 316 220'},
          {city:'Brno',street:'Hviezdoslavova 41',zip:'627 00 Brno',phone:'774 404 112'}],
  reviews:{heureka:{pct:100,count:80},google:{pct:92,count:35},

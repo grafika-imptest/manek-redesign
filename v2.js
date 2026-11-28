@@ -26,8 +26,9 @@ function shell(){
   <aside class="mega2-cfg">${img('s-rezani-s','')}<div><b>Nevíte, který kotouč?</b><p>Konfigurátor vybere za vás.</p><button class="btn primary sm" type="button" data-cfg-open>Spustit</button></div></aside></div></div></div></nav></header>
  <main id="main" tabindex="-1"></main>
  ${heurekaTab()}
+ ${delivBand('deliv2').replace('class="deliv2-in"','class="w2 deliv2-in"')}
  <footer class="f2"><div class="w2">
-  <div class="f2-top"><div>${logo.replace('logo2','logo2 light')}<p>Autorizovaný prodej, servis a půjčovna stavebních strojů a mechanizace již ${F.years} let. Olomouc a Brno.</p></div>
+  <div class="f2-top"><div>${logo.replace('logo2','logo2 light')}<p>Autorizovaný prodej, servis a půjčovna stavebních strojů a mechanizace již ${F.years} let. Olomouc a Brno.</p>${socials('soc2')}</div>
   ${F.stores.map(s=>`<div><h3>${s.city}</h3><p>${s.street}<br>${s.zip}</p><p><a href="tel:${s.phone.replace(/\s/g,'')}">${s.phone}</a><br><a href="mailto:${F.email}">${F.email}</a></p></div>`).join('')}
   <div><h3>Nakupování</h3><p><a href="#page/doprava">Doprava a platba</a><br><a href="#page/obchodni-podminky">Obchodní podmínky</a><br><a href="#page/splatky">Nákup na splátky ESSOX</a><br><a href="#page/ochrana-udaju">Ochrana osobních údajů</a></p></div></div>
   <div class="f2-brands" aria-label="Zastupované značky">${D.brands.map(b=>`<span>${brandImg(b.strip,b.name)}</span>`).join('')}</div>

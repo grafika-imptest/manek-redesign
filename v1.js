@@ -36,10 +36,10 @@ function reviewsBand(){const R=F.reviews;return `<section class="rv1"><div class
 
 function footer(){return `<section class="brands1"><div class="wrap brands1-in">${[1,2,3,4,6,7,9].map(n=>brandImg('strip-'+n,'')).join('')}</div></section>
  ${reviewsBand()}
- <section class="deliv1"><div class="wrap deliv1-in"><div class="deliv1-t">${icon('truck')}<div><b>Dodáváme do celé ČR i na Slovensko</b><span>Produkty skladem odesíláme do 24 hodin</span></div></div><p>PPL · TOPTRANS · Visa · Mastercard · KB</p></div></section>
+ ${delivBand('deliv1').replace('class="deliv1-in"','class="wrap deliv1-in"')}
  <footer class="f1"><div class="wrap f1-in">
   <div><h3>Kontakt</h3>${F.stores.map(s=>`<p>${s.street}, ${s.zip}<br><a href="tel:${s.phone.replace(/\s/g,'')}">${s.phone}</a> · <a href="mailto:${F.email}">${F.email}</a></p>`).join('')}</div>
-  <div class="f1-logo">${brandImg('logo','MANEK')}</div>
+  <div class="f1-logo">${brandImg('logo','MANEK')}<h3>Sociální sítě</h3>${socials('soc1')}</div>
   <div><h3>Užitečné odkazy</h3><p><a href="#page/obchodni-podminky">Obchodní podmínky</a><br><a href="#page/ochrana-udaju">Ochrana osobních údajů</a><br><a href="#page/doprava">Doprava a platba</a><br><a href="#page/splatky">Nákup na splátky s odkladem ESSOX</a><br><a href="#page/slovnik">Slovník pojmů</a></p></div>
   <div><h3>Máme ${F.years} let zkušeností</h3><p>Autorizovaný prodej a servis stavebních strojů a mechanizace již ${F.years} let. Zastupujeme značky NORTON Clipper, Husqvarna, Atlas Copco, HONDA, MEDVED, MASTER, TERMA. Půjčovna stavební mechanizace a pronájem mobilních kompresorů a generátorů.</p></div>
  </div><p class="f1-copy">Copyright © 2026 MANEK stavební stroje spol. s r.o. · Návrh IMPnet – ukázka, objednávky se neodesílají</p></footer>`;}

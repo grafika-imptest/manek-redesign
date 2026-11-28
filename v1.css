@@ -198,3 +198,19 @@ h1{color:var(--brand-ink);line-height:1.15}
 }
 @media (max-width:560px){.wrap{padding:0 12px}.h1-search{display:none}.quick1{grid-template-columns:1fr 1fr}.specs1{grid-template-columns:1fr}.g2{grid-template-columns:1fr}.blade1-top{grid-template-columns:1fr}.blade1-img{width:110px;height:110px}.trust1{grid-template-columns:1fr}.stores1{grid-template-columns:1fr}}
 .pd1-main img{width:100%;height:100%;object-fit:contain}
+
+/* pruh „Dodáváme do celé ČR" s mapou z manek.cz */
+.dv-map{position:relative;flex:0 0 auto;width:250px;aspect-ratio:329/191}
+.dv-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.dv-map .dv-b{opacity:0}.dv-map:hover .dv-a{opacity:0}.dv-map:hover .dv-b{opacity:1}
+.dv-txt{display:grid;gap:6px;text-transform:uppercase;letter-spacing:.12em}
+.dv-txt b{font-size:19px}.dv-txt span{font-size:13px}
+.dv-logos{list-style:none;margin:0 0 0 auto;padding:0 0 0 30px;display:flex;flex-wrap:wrap;gap:10px;border-left:1px solid var(--line-2)}
+.dv-logos li{display:grid;place-items:center;height:60px;min-width:96px;padding:0 16px;background:#fff;border-radius:10px}
+.dv-logos img{max-height:30px;max-width:110px;width:auto;opacity:.55;filter:grayscale(1);transition:.25s}.dv-logos li:hover img{opacity:1;filter:none}
+.deliv1-in{display:flex;align-items:center;gap:30px;padding-top:18px;padding-bottom:18px}
+.deliv1 .dv-txt b{color:var(--brand-ink)}.deliv1 .dv-txt span{color:var(--brand)}
+.soc1{display:flex;gap:10px;margin:0}.soc1 a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;opacity:.9}.soc1 a:hover{opacity:1}.soc1 img{width:30px;height:30px;filter:brightness(0) invert(1)}
+.f1-logo{display:grid;place-items:center;align-content:center;gap:10px}.f1-logo h3{margin:10px 0 0}
+@media (max-width:1000px){.deliv1-in{flex-wrap:wrap}.dv-logos{margin:0;padding:0;border:0}.dv-map{width:200px}}
+.dv-txt{flex:1 1 300px;min-width:0}.dv-logos{flex:0 1 auto;justify-content:flex-end}

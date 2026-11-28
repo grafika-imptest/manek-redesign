@@ -350,3 +350,20 @@ h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:.005em;line-heig
 .hero2-chips{margin-top:24px;gap:10px}
 .hero2-txt>.hero2-chips{margin:24px 0 0}
 .hk2-v{font-size:10.5px;letter-spacing:.03em;gap:6px}.hk2-v b{font-size:12px}.hk2-tab{gap:8px;padding:8px 0 10px}
+
+/* pruh „Dodáváme do celé ČR" s mapou z manek.cz */
+.dv-map{position:relative;flex:0 0 auto;width:250px;aspect-ratio:329/191}
+.dv-map img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s}
+.dv-map .dv-b{opacity:0}.dv-map:hover .dv-a{opacity:0}.dv-map:hover .dv-b{opacity:1}
+.dv-txt{display:grid;gap:6px;text-transform:uppercase;letter-spacing:.12em}
+.dv-txt b{font-size:19px}.dv-txt span{font-size:13px}
+.dv-logos{list-style:none;margin:0 0 0 auto;padding:0 0 0 30px;display:flex;flex-wrap:wrap;gap:10px;border-left:1px solid var(--line-2)}
+.dv-logos li{display:grid;place-items:center;height:60px;min-width:96px;padding:0 16px;background:#fff;border-radius:10px}
+.dv-logos img{max-height:30px;max-width:110px;width:auto;opacity:.55;filter:grayscale(1);transition:.25s}.dv-logos li:hover img{opacity:1;filter:none}
+.deliv2{background:var(--soft);border-top:1px solid var(--line)}
+.deliv2-in{display:flex;align-items:center;gap:34px;padding-top:26px;padding-bottom:26px}
+.deliv2 .dv-txt b{font-family:var(--head);font-size:30px;letter-spacing:.04em;color:var(--brand-ink)}.deliv2 .dv-txt span{color:var(--muted)}.deliv2 .dv-txt strong{color:var(--brand)}
+.soc2{display:flex;gap:10px;margin:16px 0 0}.soc2 a{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px 0 10px;border-radius:99px;background:rgba(255,255,255,.08);color:#fff;text-decoration:none;font-weight:600;font-size:13.5px;transition:background .2s}.soc2 a:hover{background:var(--cta);color:var(--cta-ink)}
+.soc2 img{width:22px;height:22px;filter:brightness(0) invert(1)}.soc2 a:hover img{filter:none}
+@media (max-width:900px){.deliv2-in{flex-wrap:wrap;gap:18px}.dv-logos{margin:0;padding:0;border:0}.dv-map{width:200px}.deliv2 .dv-txt b{font-size:24px}}
+.dv-txt{flex:1 1 300px;min-width:0}.dv-logos{flex:0 1 auto;justify-content:flex-end}
