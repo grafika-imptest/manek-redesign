@@ -225,3 +225,16 @@ svg{width:1em;height:1em;flex:0 0 auto}
 @media (max-width:560px){.cfg-ic:has(.cfg-photo){height:80px}}
 .cfg-photo{max-height:110px}.cfg-ic:has(.cfg-photo){overflow:hidden}
 @media (max-width:560px){.cfg-photo{max-height:80px}}
+/* přetahovací panel přepínačů návrhu */
+#proto-dock{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:stretch;gap:0;font-family:'Inter',system-ui,sans-serif;touch-action:none}
+#proto-dock.dragging{opacity:.92;filter:drop-shadow(0 20px 30px rgba(0,0,0,.35))}
+#proto-dock .dock-stack{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+#proto-dock #ver-switch,#proto-dock #hero-switch,#proto-dock #rent-switch{position:static;left:auto;bottom:auto;margin:0}
+#proto-dock .dock-grip{align-self:flex-end;display:grid;grid-template-columns:repeat(2,4px);gap:3px;align-content:center;justify-content:center;width:22px;height:50px;margin-right:4px;padding:0;border:0;border-radius:10px;background:#0c1a33;cursor:grab;touch-action:none;box-shadow:0 14px 34px -12px rgba(0,0,0,.5)}
+#proto-dock .dock-grip i{width:4px;height:4px;border-radius:50%;background:#7f91ad}
+#proto-dock .dock-grip:hover i{background:#fff}
+#proto-dock.dragging .dock-grip{cursor:grabbing}
+#proto-dock .dock-grip:focus-visible{outline:3px solid #ff9e0d;outline-offset:2px}
+@media (max-width:700px){#proto-dock{left:10px;bottom:10px}#proto-dock .dock-grip{height:42px;width:20px}}
+/* panel přepínačů se u okraje nesmrskne */
+#proto-dock{width:max-content}#proto-dock .dock-stack>*{white-space:nowrap;flex-wrap:nowrap}

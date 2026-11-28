@@ -639,3 +639,36 @@ h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:.005em;line-heig
 .w2{max-width:none;padding-left:var(--pad2);padding-right:var(--pad2)}
 @media (min-width:1600px){.grid2{grid-template-columns:repeat(5,minmax(0,1fr))}.rgrid{grid-template-columns:repeat(4,minmax(0,1fr))}.rgrid.four{grid-template-columns:repeat(5,minmax(0,1fr))}.arts2{grid-template-columns:repeat(4,minmax(0,1fr))}.cards2:not(.four){grid-template-columns:repeat(3,minmax(0,1fr))}.tiles2{gap:18px}.tile2{min-height:250px}.rcat{grid-template-columns:300px minmax(0,1fr)}.mega2-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:2100px){.grid2{grid-template-columns:repeat(6,minmax(0,1fr))}.rgrid{grid-template-columns:repeat(5,minmax(0,1fr))}.rgrid.four{grid-template-columns:repeat(6,minmax(0,1fr))}.arts2{grid-template-columns:repeat(5,minmax(0,1fr))}.tile2{min-height:290px}.tile2 img{height:170px}}
+/* Heureka záložka na pravém okraji (panel vyjíždí doleva) */
+.hk2{left:auto;right:0;flex-direction:row-reverse}
+.hk2-tab{border-left:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px}
+.hk2-panel{left:auto;right:22px;padding-left:18px;padding-right:30px;border-radius:18px 0 0 18px;transform:translate(24px,-50%)}
+.hk2:hover .hk2-panel,.hk2:focus-within .hk2-panel,.hk2:focus .hk2-panel{transform:translate(0,-50%)}
+@media (max-width:900px){.hk2{bottom:150px}.hk2-panel{transform:translateX(24px)}.hk2:hover .hk2-panel,.hk2:focus-within .hk2-panel,.hk2:focus .hk2-panel{transform:none}}
+/* karty článků: obrázek s pevnou výškou, nikdy nepřeteče přes text */
+.art2{grid-template-rows:auto 1fr}
+.art2-img{display:block;position:relative;height:200px;overflow:hidden;background:var(--soft)}
+.art2-img img{display:block;width:100%!important;height:100%!important;object-fit:cover}
+@media (min-width:1600px){.art2-img{height:220px}}
+/* produktové karty: stejná výška, fotka v pevné ploše, počet sloupců podle šířky obrazovky */
+.pc2-img{position:relative;flex:0 0 auto;min-height:0;height:auto;overflow:hidden}
+.pc2-img>img{position:absolute;top:18px;left:18px;width:calc(100% - 36px)!important;height:calc(100% - 36px)!important;object-fit:contain}
+.grid2{align-items:stretch}.grid2>.pc2{height:100%}
+@media (min-width:1100px){.grid2:not(.two):not(.three){grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}}
+@media (min-width:1100px) and (max-width:1599px){.grid2.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1600px){.grid2.three{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}}
+.pc2[hidden]{display:none}
+/* konfigurátor na úvodu: fotka až do levého kraje */
+.cfgband2-in.w2{padding-left:0}
+@media (max-width:900px){.cfgband2-in.w2{padding-right:0}}
+/* Heureka: otevřený panel bílý až do pravého kraje (záložka leží na něm) */
+.hk2-panel{right:0;padding-right:58px}
+.hk2-tab{position:relative;z-index:2}
+.hk2:hover .hk2-tab,.hk2:focus-within .hk2-tab{box-shadow:none;border-color:transparent}
+/* hover karet (články, prodejny, bazar) – stejně jako produktové karty */
+.art2,.shop2,.baz2,.br2-c{transition:border-color .2s,box-shadow .25s,transform .25s}
+.art2:hover,.shop2:hover,.baz2:hover,.br2-c:hover{border-color:var(--brand);box-shadow:0 14px 34px rgba(10,30,70,.12);transform:translateY(-3px)}
+.art2-img img,.shop2-img img,.br2-img img{transition:transform .5s}
+.art2:hover .art2-img img,.shop2:hover .shop2-img img,.br2-c:hover .br2-img img{transform:scale(1.05)}
+.art2:hover h3 a{color:var(--brand)}.art2:hover .text2 svg{transform:translateX(4px)}.text2 svg{transition:transform .2s}
+@media (prefers-reduced-motion:reduce){.art2,.shop2,.baz2,.br2-c,.art2-img img,.shop2-img img,.br2-img img{transition:none}.art2:hover,.shop2:hover,.baz2:hover,.br2-c:hover{transform:none}}
