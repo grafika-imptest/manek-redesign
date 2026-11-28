@@ -39,6 +39,10 @@ const icon=n=>({
  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>'})[n]||'';
 const stars=(n=5)=>`<span class="stars" aria-label="${n} z 5">${Array.from({length:5},(_,i)=>`<i class="${i<n?'on':''}">${icon('star')}</i>`).join('')}</span>`;
 
+/* ---------- patička: doprava po ČR a sociální sítě (obě verze) ---------- */
+const delivBand=(cls)=>`<section class="${cls}"><div class="${cls}-in"><div class="dv-map"><img src="./assets/brand/map.png?v=${AV}" alt="Mapa České republiky s prodejnami v Olomouci a Brně" class="dv-a"><img src="./assets/brand/map-hover.png?v=${AV}" alt="" class="dv-b" aria-hidden="true"></div><div class="dv-txt"><b>Dodáváme do celé ČR i na Slovensko</b><span>Produkty skladem <strong>odesíláme do 24 hodin</strong></span></div><ul class="dv-logos" aria-label="Dopravci a platby">${D.firm.carriers.map(([f,t])=>`<li><img src="./assets/brand/${f}.png?v=${AV}" alt="${t}"></li>`).join('')}</ul></div></section>`;
+const socials=(cls)=>`<p class="${cls}">${D.firm.social.map(([t,u,ic])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="MANEK na ${t}"><img src="./assets/brand/${ic}.svg?v=${AV}" alt=""><span>${t}</span></a>`).join('')}</p>`;
+
 /* ---------- verze ---------- */
 const qsV=new URLSearchParams(location.search).get('v');
 let VER=qsV==='2'||qsV==='1'?qsV:read('manek-ver','1');

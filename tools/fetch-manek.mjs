@@ -82,6 +82,11 @@ const brand={
  'nav-sluzby':'upload/menuitems/images/20230215030831869.png',
  'nav-clanky':'upload/menuitems/images/20230215030844149.png',
  'nav-kontakt':'upload/menuitems/images/2023021503085824.png',
+ 'map':'frontend/images/footer/map.png',
+ 'map-hover':'frontend/images/footer/map-hover.png',
+ ...Object.fromEntries([1,2,3,4,5].map(n=>['card-'+n,'frontend/images/footer/card'+n+'.png'])),
+ 'fb':'frontend/images/footer/facebook.svg',
+ 'yt':'frontend/images/footer/youtube.svg',
  'pay-cards':'frontend/images/footer/card1.png',
  'overeno':'frontend/images/heureka/starFull.png',
 };
