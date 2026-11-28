@@ -286,3 +286,21 @@ h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:.005em;line-heig
 .pd2-main img{width:100%;height:100%;max-height:none;object-fit:contain}
 .ch2-img img{width:100%;height:100%;object-fit:contain}
 @media (max-width:900px){.pd2,.pdsec2.two,.co2,.cat2,.rvi2{grid-template-columns:minmax(0,1fr)}.pd2-gal,.pd2-buy{min-width:0}}
+/* reálná loga značek: patička na bílých kartičkách, úvod v jednom pruhu */
+.f2-brands{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;padding:22px 0}
+.f2-brands span{display:grid;place-items:center;height:72px;padding:10px 14px;background:#fff;border-radius:12px}
+.f2-brands img{max-width:100%;max-height:46px;width:auto;object-fit:contain}
+.brands2-in{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px;align-items:center}
+.brands2 span{justify-content:center;height:64px}
+.brands2 img{height:auto;max-height:48px;max-width:100%;width:auto;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .3s,opacity .3s}
+.brands2 span:hover img{filter:none;opacity:1}
+@media (max-width:900px){.f2-brands,.brands2-in{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:520px){.f2-brands,.brands2-in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* původní logo MANEK (PNG z manek.cz) obarvené maskou: modré v hlavičce, bílé v patičce */
+.logo2{flex:0 0 auto}
+.logo2-mark{display:block;width:201px;aspect-ratio:201/64;background:var(--brand);-webkit-mask:url(./assets/brand/logo.png) center/contain no-repeat;mask:url(./assets/brand/logo.png) center/contain no-repeat}
+.logo2.light .logo2-mark{background:#fff}
+.logo2:hover .logo2-mark{background:var(--brand-ink)}.logo2.light:hover .logo2-mark{background:#fff}
+@media (max-width:900px){.logo2-mark{width:150px}}
+.h2 .logo2-mark{width:160px}
+@media (max-width:900px){.h2 .logo2-mark{width:128px}}

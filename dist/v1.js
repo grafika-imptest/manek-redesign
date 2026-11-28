@@ -129,7 +129,7 @@ const notFound=()=>`<div class="panel"><div class="empty1"><h1>Stránka v ukázc
 function after(R){
  $$('[data-more-btn]').forEach(b=>b.onclick=()=>{const m=$('[data-more]');m.hidden=!m.hidden;b.classList.toggle('open',!m.hidden);});
  $$('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#'+a.dataset.jump)?.scrollIntoView({behavior:'smooth',block:'start'})});
- const main=$('.pd1-main img');if(main){const th=$$('[data-thumb]');let i=0;const show=k=>{i=(k+th.length)%th.length;main.src=`./assets/m/${th[i].dataset.thumb}.webp`;th.forEach((t,j)=>t.classList.toggle('on',j===i));};
+ const main=$('.pd1-main img');if(main){const th=$$('[data-thumb]');let i=0;const show=k=>{i=(k+th.length)%th.length;main.src=`./assets/m/${th[i].dataset.thumb}.webp?v=${AV}`;th.forEach((t,j)=>t.classList.toggle('on',j===i));};
   th.forEach((t,j)=>t.onclick=()=>show(j));$$('[data-gal]').forEach(b=>b.onclick=()=>show(i+Number(b.dataset.gal)));}
  $$('[data-callme]').forEach(b=>b.onclick=()=>toast('V ostré verzi se otevře formulář „Zavolejte mi" – technik se ozve do hodiny.'));
  $$('.side a.on').forEach(a=>a.classList.remove('on'));if(R.r==='c'||R.r==='p'||R.r==='k'){const slug=R.r==='c'?R.id:R.r==='p'?getProduct(R.id)?.cat:'kotouce-stolove';$$(`.side [data-cat="${slug}"]`).forEach(a=>a.classList.add('on'));}
