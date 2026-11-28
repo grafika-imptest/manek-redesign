@@ -21,6 +21,8 @@ for(const v of ['1','2']){
   await p.check('form[data-order] input[type=checkbox][required]');await p.click('form[data-order] button[type=submit]');await p.waitForTimeout(400);check(p.url().includes('#hotovo'),'nedokončeno')});
  await run(`v${v}: hledání`,async p=>{await go(p,v);await p.fill('[data-search] >> nth=0','pěch');await p.waitForTimeout(200);check(await p.locator('.sr-item').count()>0,'našeptávač')});
  await run(`v${v}: mobil bez přetečení`,async p=>{for(const h of ['#home','#c/vibracni-pechy','#c/kotouce-stolove','#p/lt5005','#kosik']){await go(p,v,h);const w=await p.evaluate(()=>document.documentElement.scrollWidth);check(w<=390,h+' šířka '+w)}},true);}
+await run('v2: úvodní banner B – carousel akcí',async p=>{await go(p,'2');await p.click('[data-hero="b"]');await p.waitForTimeout(400);check(await p.locator('.promo2-s').count()===4,'snímky');await p.click('[data-ptab="1"]');await p.waitForTimeout(300);check((await p.textContent('.promo2-s.on h2')).includes('sezónu'),'záložka');await p.click('[data-pnav="1"]');await p.waitForTimeout(300);check((await p.textContent('.promo2-s.on h2')).includes('NORTON'),'šipka')});
+await run('v2: banner B na mobilu',async p=>{await go(p,'2');await p.evaluate(()=>{localStorage.setItem('manek-hero','"b"')});await p.reload();await p.waitForTimeout(500);check(await p.locator('.promo2').count()===1,'carousel');const w=await p.evaluate(()=>document.documentElement.scrollWidth);check(w<=390,'šířka '+w)},true);
 await run('přepínač verzí',async p=>{await go(p,'1');await p.click('[data-ver="2"]');await p.waitForTimeout(300);check(await p.locator('.h2').count()===1,'verze 2 se nenačetla')});
 await browser.close();
 if(errs.length)console.log('Chyby v konzoli:\n '+errs.join('\n '));

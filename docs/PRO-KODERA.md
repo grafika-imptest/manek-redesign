@@ -26,6 +26,8 @@ Web je jedna stránka (`dist/index.html`) s hashovým routerem. Obě verze mají
 | Stránka | Adresa | Obsah |
 |---|---|---|
 | Úvod | `#home` | Verze 1: rychlé menu, konfigurátor, důvěryhodnost, o firmě. Verze 2: hero s hledáním, sortiment, pruh s konfigurátorem, oblíbené stroje, služby, značky, recenze, prodejny. |
+| Úvodní banner (jen verze 2) | `#home`, přepínač „Úvodní banner" vlevo dole | **A** – fotka s hledáním a logy autorizovaných partnerů. **B** – carousel akcí podobně jako dek.cz: 4 snímky (tištěný magazín, servisní prohlídka, týdny kotoučů NORTON, půjčovna), záložky s ukazatelem průběhu, šipky, automatické přepínání po 6,5 s, pauza při najetí myší, ovládání šipkami a swipe. Akce jsou ukázkové, obálka magazínu je vygenerovaná v Magnificu (`s-magazin`). |
+| Hodnocení Heureka (verze 2) | záložka na levém okraji | Úzký pruh s logem „Ověřeno zákazníky", po najetí myší vyjede podrobné hodnocení (Heureka 100 %, Google 92 %). |
 | Výpis – šablona A | `#c/vibracni-pechy`, `#c/elektrocentraly-honda` | Řádkový výpis po skupinách se všemi parametry. Verze 2 navíc filtry (skupina, skladem, cena), řazení, přepínání řádky/mřížka a nákup přímo z výpisu. |
 | Výpis – šablona B | `#c/kotouce-stolove` | Diamantové kotouče s tabulkou průměrů. Verze 2 má filtr materiálu, přepínač tichého řezu a výběr průměru s živou cenou. |
 | Detail produktu | `#p/<id>` (např. `#p/lt5005`) | Galerie, cena bez a s DPH, dostupnost, „Zavolejte mi", parametry, přednosti, popis a recenze. Verze 2 má navíc srovnání modelů a příslušenství. |
@@ -49,7 +51,7 @@ V ukázce jsou připravené jen tři kategorie: **Vibrační pěchy**, **Diamant
 ```bash
 npm start       # http://127.0.0.1:5380
 npm install     # jen pro testy (playwright-core)
-npm test        # 13 funkčních testů obou verzí v Edge (PW_CHANNEL=chrome pro Chrome)
+npm test        # 15 funkčních testů obou verzí v Edge (PW_CHANNEL=chrome pro Chrome)
 ```
 
 - Nasazuje se **jen obsah složky `dist/`** na libovolný statický hosting (cesty jsou relativní).

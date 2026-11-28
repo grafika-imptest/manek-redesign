@@ -52,9 +52,18 @@ const specChips=(p,n=4)=>`<ul class="chips2">${p.row.slice(0,n).map(([l,v,u])=>`
 function pcard(p){return `<article class="pc2">${p.stock==='skladem'?'<span class="pc2-flag">Skladem</span>':''}<a class="pc2-img" href="#p/${p.id}">${p.noimg?`<span class="noimg">${icon('wrench')}</span>`:img(p.img,p.name)}</a><div class="pc2-b"><small>${p.type}</small><a href="#p/${p.id}"><b>${p.name}</b></a>${specChips(p,3)}<div class="pc2-f"><span><strong>${kc(p.price)}</strong><em>bez DPH · ${kc(vat(p.price))} s DPH</em></span><button class="btn primary sm" type="button" data-add="p:${p.id}" aria-label="Do košíku ${p.name}">${icon('cart')}</button></div></div></article>`;}
 
 /* ---------- úvod ---------- */
+let HERO=read('manek-hero','a');
+const PROMOS=[
+ ['magazin','Tištěný magazín 2027','Nové číslo · zdarma','Stavební sezóna 2027','Tištěný magazín MANEK: novinky Husqvarna a NORTON Clipper, rady techniků k výběru strojů a přehled servisních služeb. Pošleme vám ho zdarma domů nebo na stavbu.','Objednat magazín zdarma','#','s-magazin',' data-magazin'],
+ ['servis','Servisní prohlídka','Servis · Olomouc a Brno','Připravte stroje na sezónu','Prohlídka vibračních desek, pěchů a elektrocentrál v našem autorizovaném servisu. Na stroje koupené u nás máte 15 % slevu na pozáruční práce.','Objednat servis','#page/servis','s-servis',''],
+ ['kotouce','Týdny kotoučů NORTON','Diamantové kotouče','Týdny kotoučů NORTON Clipper','Kotouče na dlažbu, beton i kámen skladem a s dopravou zdarma. Správný kotouč vyberete za 30 sekund v konfigurátoru.','Spustit konfigurátor','#','s-rezani',' data-cfg-open'],
+ ['pujcovna','Půjčovna strojů','Půjčovna','Stroj na víkend i na celou sezónu','Hutnící technika, mobilní kompresory a generátory k pronájmu. Půjčíme v Olomouci i v Brně, poradíme s výběrem.','Zobrazit půjčovnu','#page/pujcovna','s-stavba','']];
+function promoHero(){return `<section class="promo2" aria-roledescription="carousel" aria-label="Akce a novinky"><div class="promo2-stage">${PROMOS.map(([id,tab,eb,t,txt,cta,href,im,attr],i)=>`<article class="promo2-s ${i?'':'on'} ${id==='magazin'?'half':''}" data-promo="${i}" aria-roledescription="slide" aria-label="${i+1} z ${PROMOS.length}: ${tab}" ${i?'aria-hidden="true"':''}><img src="./assets/m/${im}.webp?v=${AV}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}><div class="w2 promo2-c"><p class="eyebrow2">${eb}</p><h2>${t}</h2><p>${txt}</p><a class="btn primary" href="${href}"${attr}>${cta} ${icon('arrow')}</a></div></article>`).join('')}
+ <button class="promo2-arr prev" type="button" data-pnav="-1" aria-label="Předchozí akce">${icon('chev')}</button><button class="promo2-arr next" type="button" data-pnav="1" aria-label="Další akce">${icon('chev')}</button></div>
+ <div class="promo2-tabs" role="tablist"><div class="w2 promo2-tabs-in">${PROMOS.map(([id,tab],i)=>`<button type="button" role="tab" class="${i?'':'on'}" aria-selected="${!i}" data-ptab="${i}"><span>${tab}</span><i></i></button>`).join('')}<small>Ukázkové akce</small></div></div></section>`;}
 function home(){const tiles=[['vibracni-pechy','Hutnící technika','mm-pechy','Pěchy, desky, válce'],['kotouce-stolove','Diamantové kotouče','mm-kotouce','NORTON Clipper, Husqvarna'],['elektrocentraly-honda','Elektrocentrály','e-eu22it','HONDA, MEDVED'],['','Stolové pily a řezače','mm-stolove-pily','na dlažbu i obklady'],['','Kompresory a generátory','mm-kompresory','Atlas Copco'],['','Zpracování betonu','mm-vibratory','vibrátory, lišty'],['','Topení a sušení','mm-topidla','MASTER'],['','Bourání a zemní práce','mm-hydr-naradi','hydraulika, protlaky']];
  const top=['lt6005-11','eu22it','lt5005','sp3h-avr'].map(getProduct);
- return `<section class="hero2"><picture><img src="./assets/m/s-stavba.webp" srcset="./assets/m/s-stavba-s.webp 900w, ./assets/m/s-stavba.webp 2000w" sizes="100vw" alt="Pracovník hutní štěrk ve výkopu vibračním pěchem" fetchpriority="high"></picture><div class="w2 hero2-in">
+ return `${HERO==='b'?promoHero():''}<section class="hero2" ${HERO==='b'?'hidden':''}><picture><img src="./assets/m/s-stavba.webp" srcset="./assets/m/s-stavba-s.webp 900w, ./assets/m/s-stavba.webp 2000w" sizes="100vw" alt="Pracovník hutní štěrk ve výkopu vibračním pěchem" fetchpriority="high"></picture><div class="w2 hero2-in">
   <div class="hero2-txt"><p class="eyebrow2">Prodej · Servis · Půjčovna</p><h1>Stroje, které na&nbsp;stavbě obstojí.</h1><p>Autorizovaný partner Husqvarna, NORTON Clipper, HONDA a Atlas Copco. Poradíme, dodáme do druhého dne a postaráme se o servis – v Olomouci i v Brně.</p>
   <div class="search-wrap hero2-search">${icon('search')}<input type="search" placeholder="Co hledáte? Pěch, kotouč, elektrocentrála…" aria-label="Hledat v sortimentu" data-search="#sr3"><div class="sr-box" id="sr3" hidden></div></div>
   <p class="hero2-chips">Často hledané: <a href="#c/vibracni-pechy">Vibrační pěchy</a><a href="#c/kotouce-stolove">Kotouče na dlažbu</a><a href="#c/elektrocentraly-honda">Elektrocentrály Honda</a></p></div>
@@ -169,7 +178,7 @@ function page(id){const p=PAGES[id]||[id.replace(/-/g,' '),'Obsahová stránka �
 const notFound=()=>`<div class="w2"><div class="empty2 big"><h1>Tato stránka v ukázce není</h1><a class="btn primary" href="#home">Na úvod</a></div></div>`;
 
 /* ---------- chování ---------- */
-function after(R){$('#main').onclick=null;
+function after(R){$('#main').onclick=null;clearTimeout(promoT);heroSwitch(R);if(R.r==='home'&&HERO==='b')promoInit();
  if(R.r==='c'&&D.categories[R.id]?.template==='machines'){const slug=R.id;const L=$('[data-list]');const draw=()=>{L.innerHTML=listHtml(slug);};draw();
   $$('[data-grp]').forEach(i=>i.onchange=()=>{fx.groups=$$('[data-grp]:checked').map(x=>x.value);draw();});
   $('[data-stock]').onchange=e=>{fx.stock=e.target.checked;draw();};
@@ -188,6 +197,20 @@ function after(R){$('#main').onclick=null;
 // výběr průměru u kotouče (jeden posluchač pro celou stránku)
 document.addEventListener('click',e=>{const d=e.target.closest('[data-dia]');if(!d||document.body.dataset.v!=='2')return;const wrap=d.closest('[data-blade]');const b=getBlade(wrap.dataset.blade);const r=b.rows.find(x=>String(x[0])===d.dataset.dia);
  $$('[data-dia]',wrap).forEach(x=>x.classList.toggle('on',x===d));$('[data-binfo]',wrap).innerHTML=bladeInfo(b,r);});
+let promoT=0,promoI=0;
+function promoGo(n,user){const s=$$('.promo2-s');if(!s.length)return;promoI=(n+s.length)%s.length;s.forEach((x,i)=>{x.classList.toggle('on',i===promoI);x.setAttribute('aria-hidden',String(i!==promoI));});
+ $$('[data-ptab]').forEach((b,i)=>{b.classList.toggle('on',i===promoI);b.setAttribute('aria-selected',String(i===promoI));b.classList.remove('run');});
+ const cur=$$('[data-ptab]')[promoI];if(cur&&!matchMedia('(prefers-reduced-motion: reduce)').matches){void cur.offsetWidth;cur.classList.add('run');}
+ clearTimeout(promoT);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)promoT=setTimeout(()=>promoGo(promoI+1),6500);}
+function promoInit(){clearTimeout(promoT);const p=$('.promo2');if(!p)return;promoI=0;promoGo(0);
+ p.addEventListener('click',e=>{const t=e.target.closest('[data-ptab]');if(t)promoGo(Number(t.dataset.ptab),1);const a=e.target.closest('[data-pnav]');if(a)promoGo(promoI+Number(a.dataset.pnav),1);if(e.target.closest('[data-magazin]')){e.preventDefault();toast('V ostré verzi se otevře krátký formulář: jméno a adresa, kam magazín poslat.');}});
+ const pause=()=>{clearTimeout(promoT);$$('[data-ptab].run').forEach(b=>b.classList.add('paused'));},resume=()=>{$$('[data-ptab]').forEach(b=>b.classList.remove('paused'));promoGo(promoI);};
+ p.addEventListener('mouseenter',pause);p.addEventListener('mouseleave',resume);p.addEventListener('focusin',pause);p.addEventListener('focusout',e=>{if(!p.contains(e.relatedTarget))resume();});
+ p.addEventListener('keydown',e=>{if(e.key==='ArrowRight')promoGo(promoI+1,1);if(e.key==='ArrowLeft')promoGo(promoI-1,1);});
+ let x0=null;p.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});p.addEventListener('touchend',e=>{if(x0===null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)promoGo(promoI+(d<0?1:-1),1);x0=null;});}
+function heroSwitch(R){let s=$('#hero-switch');if(!(R.r==='home')){if(s)s.hidden=true;return;}
+ if(!s){s=document.createElement('div');s.id='hero-switch';document.body.appendChild(s);s.addEventListener('click',e=>{const b=e.target.closest('[data-hero]');if(!b)return;HERO=b.dataset.hero;save('manek-hero',HERO);render(false);});}
+ s.hidden=false;s.innerHTML='<span>Úvodní banner</span>'+[['a','A','fotka s hledáním'],['b','B','carousel akcí']].map(([k,t,sub])=>'<button type="button" data-hero="'+k+'" class="'+(HERO===k?'on':'')+'" aria-pressed="'+(HERO===k)+'"><b>'+t+'</b><small>'+sub+'</small></button>').join('');}
 function onAdd(){openDrawer();}
 return {shell,home,category,product,blade,cart:cartPage,checkout,done,page,notFound,after,onAdd};
 })();
