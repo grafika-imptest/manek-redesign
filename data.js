@@ -11,7 +11,7 @@ const firm={name:'MANEK stavební stroje spol. s r.o.',years:33,email:'info@mane
  reviews:{heureka:{pct:100,count:80},google:{pct:92,count:35},
   latest:[['Jaroslav Podsedník','22. 8. 2026','Google'],['Jakub Škrha','6. 8. 2026','Google'],['Ověřený zákazník','11. 9. 2026','Heureka'],['Petr Josefi','20. 12. 2025','Google'],['Ověřený zákazník','10. 4. 2026','Heureka']]}};
 
-const nav=[['prodej','Prodej'],['servis','Servis'],['pujcovna','Půjčovna'],['pouzite','Použité stroje'],['sluzby','Služby'],['clanky','Odborné články'],['kontakt','Kontakt']];
+const nav=[['prodej','Prodej'],['servis','Servis'],['pujcovna','Půjčovna'],['pouzite','Použité stroje'],['sluzby','Služby'],['clanky','Odborné články'],['o-nas','O nás'],['kontakt','Kontakt']];
 
 /* levé menu podle značek (jako na manek.cz) */
 const brands=[
