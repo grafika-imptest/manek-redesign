@@ -38,6 +38,7 @@ Web je jedna stránka (`dist/index.html`) s hashovým routerem. Obě verze mají
 | Dokončení | `#hotovo` | Poděkování a číslo objednávky. |
 | Servis | `#page/servis` | Značky, 6 výhod (15 % sleva, doprava TOPTRANS, technik na místě, prohlídky a elektrorevize, náhradní stroj, originální díly), kontakty servisu, objednávkový formulář. |
 | Půjčovna | `#page/pujcovna` | Celý ceník z manek.cz (9 kategorií, 47 položek) s dopočtenými cenami −10 % / −15 %, zálohami, filtrem kategorií a hledáním. **Kalkulačka zápůjčky** (stroj + počet dní → sleva, cena bez/s DPH, záloha), tlačítko „Spočítat“ u každého stroje, podmínky, rezervační formulář předvyplněný z kalkulačky. |
+| Půjčovna – varianty (jen verze 2) | přepínač „Půjčovna A/B“ vlevo dole | **A** – ceník s fotkou každého stroje (47 fotek z manek.cz, `assets/pujcovna/`) a kalkulačkou; při najetí na řádek se fotka stroje ukáže nahoře v kalkulačce. Kalkulačka se drží při posouvání a vždy se vejde na obrazovku. **B** – katalog jako dek.cz: karty strojů, filtr kategorií a značek, hledání, řazení; detail `#page/stroj-<id>` s kalendářem (2 měsíce, vyzvednutí a vrácení jen v pracovní dny), výpočtem ceny se slevou, zálohou, volbou dopravy a rezervačním formulářem. Skutečnou obsazenost strojů neznáme, proto ji kalendář neukazuje – termín potvrzuje půjčovna. |
 | Použité stroje | `#page/pouzite` | 3 záruky bazaru a aktuální nabídka (odvlhčovač MASTER DH 752). |
 | Služby | `#page/sluzby` | 6 služeb s odkazy, financování ESSOX. |
 | Odborné články | `#page/clanky` | 12 článků z manek.cz s filtrem témat; „Číst článek“ vede na originál. |
@@ -58,7 +59,7 @@ V ukázce jsou připravené jen tři kategorie: **Vibrační pěchy**, **Diamant
 ```bash
 npm start       # http://127.0.0.1:5380
 npm install     # jen pro testy (playwright-core)
-npm test        # 28 funkčních testů obou verzí v Edge (PW_CHANNEL=chrome pro Chrome)
+npm test        # 30 funkčních testů obou verzí v Edge (PW_CHANNEL=chrome pro Chrome)
 ```
 
 - Nasazuje se **jen obsah složky `dist/`** na libovolný statický hosting (cesty jsou relativní).
