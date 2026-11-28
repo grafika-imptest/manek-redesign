@@ -193,7 +193,27 @@ function botMount(){if($('#bot'))return;const b=document.createElement('div');b.
 function toast(t){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');document.body.appendChild(el);}el.innerHTML=t;el.classList.add('in');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('in'),2800);}
 
 /* ---------- přepínač verzí ---------- */
-function switchMount(){let s=$('#ver-switch');if(!s){s=document.createElement('div');s.id='ver-switch';document.body.appendChild(s);}
+/* mřížka „jedna řada“: ukáže tolik karet, kolik se vejde do řady (na mobilu 4) */
+function fitRows(){document.querySelectorAll('[data-onerow]').forEach(g=>{const n=getComputedStyle(g).gridTemplateColumns.split(' ').length;const show=n>=3?n:4;[...g.children].forEach((el,i)=>el.hidden=i>=show);});}
+addEventListener('resize',fitRows);
+/* panel přepínačů návrhu (verze, úvodní banner, půjčovna): jde přetáhnout myší i prstem za úchyt, poloha se pamatuje; dvojklik na úchyt = výchozí místo vlevo dole */
+function protoDock(){let d=document.getElementById('proto-dock');if(d)return d;
+ d=document.createElement('div');d.id='proto-dock';d.innerHTML='<button type="button" class="dock-grip" aria-label="Přesunout panel přepínačů (dvojklik vrátí vlevo dolů)" title="Přetáhněte kamkoli · dvojklik = zpět vlevo dolů"><i></i><i></i><i></i><i></i><i></i><i></i></button><div class="dock-stack"></div>';
+ document.body.appendChild(d);const grip=d.querySelector('.dock-grip');
+ const place=p=>{if(!p){d.style.left='';d.style.top='';d.style.right='';d.style.bottom='';d.classList.remove('moved');return;}const r=d.getBoundingClientRect();const x=Math.min(Math.max(6,p.x),innerWidth-r.width-6),y=Math.min(Math.max(6,p.y),innerHeight-r.height-6);d.style.left=x+'px';d.style.top=y+'px';d.style.right='auto';d.style.bottom='auto';d.classList.add('moved');};
+ d._place=()=>place(read('manek-dock',null));
+ let start=null;
+ grip.addEventListener('pointerdown',e=>{e.preventDefault();const r=d.getBoundingClientRect();start={dx:e.clientX-r.left,dy:e.clientY-r.top};grip.setPointerCapture(e.pointerId);d.classList.add('dragging');});
+ grip.addEventListener('pointermove',e=>{if(!start)return;place({x:e.clientX-start.dx,y:e.clientY-start.dy});});
+ const end=e=>{if(!start)return;start=null;d.classList.remove('dragging');const r=d.getBoundingClientRect();save('manek-dock',{x:Math.round(r.left),y:Math.round(r.top)});};
+ grip.addEventListener('pointerup',end);grip.addEventListener('pointercancel',end);
+ grip.addEventListener('dblclick',()=>{save('manek-dock',null);place(null);});
+ grip.addEventListener('keydown',e=>{const k={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(!k)return;e.preventDefault();const r=d.getBoundingClientRect();place({x:r.left+k[0],y:r.top+k[1]});end({});start=null;save('manek-dock',{x:Math.round(d.getBoundingClientRect().left),y:Math.round(d.getBoundingClientRect().top)});});
+ addEventListener('resize',()=>d._place());
+ return d;}
+/* vloží přepínač do panelu (nad přepínač verze) a srovná polohu panelu, kdyby se změnila jeho velikost */
+function dockAdd(el,top){const s=protoDock().querySelector('.dock-stack');if(el.parentNode!==s){top?s.prepend(el):s.appendChild(el);}protoDock()._place();setTimeout(()=>protoDock()._place(),0);return el;}
+function switchMount(){let s=$('#ver-switch');if(!s){s=document.createElement('div');s.id='ver-switch';dockAdd(s);}
  s.innerHTML=`<span>Návrh</span>${[['1','Verze 1','úprava stávajícího'],['2','Verze 2','nový design']].map(([v,t,sub])=>`<button type="button" data-ver="${v}" class="${VER===v?'on':''}" aria-pressed="${VER===v}"><b>${t}</b><small>${sub}</small></button>`).join('')}`;}
 
 /* ---------- router ---------- */
@@ -203,7 +223,7 @@ function render(scroll=true){const R=route();const V=view();let html='';
  switch(R.r){case'c':html=D.categories[R.id]?V.category(R.id):V.notFound();break;case'p':html=getProduct(R.id)?V.product(getProduct(R.id)):V.notFound();break;
   case'k':html=getBlade(R.id)?V.blade(getBlade(R.id)):V.notFound();break;case'kosik':html=V.cart();break;case'objednavka':html=cartCount()?V.checkout():V.cart();break;
   case'hotovo':html=V.done(read('manek-last',null));break;case'page':html=V.page(R.id);break;default:html=V.home();}
- $('#main').innerHTML=html;V.after?.(R);V.navState?.(R);if(scroll)window.scrollTo({top:0,behavior:'instant'});
+ $('#main').innerHTML=html;V.after?.(R);fitRows();setTimeout(fitRows,0);setTimeout(fitRows,250);V.navState?.(R);if(scroll)window.scrollTo({top:0,behavior:'instant'});
  const p=getProduct(R.id);const t=R.r==='c'?D.categories[R.id]?.name:R.r==='p'?(p&&`${p.type} ${p.name}`):R.r==='k'?`Diamantový kotouč ${getBlade(R.id)?.name||''}`:R.r==='kosik'?'Košík':R.r==='objednavka'?'Objednávka':null;
  document.title=t?`${t} | MANEK`:'MANEK stavební stroje – prodej, servis a půjčovna | Olomouc, Brno';}
 addEventListener('hashchange',()=>{closeDrawer();render();});
