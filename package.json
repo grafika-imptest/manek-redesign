@@ -1,0 +1,14 @@
+{
+  "name": "manek-redesign",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "MANEK stavební stroje – klikatelný návrh e-shopu ve dvou verzích (statický web v dist/)",
+  "scripts": {
+    "start": "node serve.mjs 5380",
+    "test": "node tools/test.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.1"
+  }
+}
