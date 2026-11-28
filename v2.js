@@ -12,7 +12,7 @@ const catHref=(slug,t)=>slug?`href="#c/${slug}"`:`href="#" data-demo="${esc(t)}"
 
 function shell(){
  $('#app').innerHTML=`<a class="skip" href="#main">Přejít na obsah</a>
- <div class="top2"><div class="w2 top2-in"><span>${icon('shield')} Autorizovaný prodej a servis · ${F.years} let</span><span class="top2-r">${F.stores.map(s=>`<a href="tel:${s.phone.replace(/\s/g,'')}">${s.city} <b>${s.phone}</b></a>`).join('')}<a href="#page/kontakt" class="top2-rate">${stars(5)} Heureka ${F.reviews.heureka.pct} %</a></span></div></div>
+ <div class="top2"><div class="w2 top2-in"><span class="top2-l"><span>${icon('shield')} ${F.years} let zkušeností</span><span>${icon('truck')} Skladem expedujeme do 24 h</span><span class="top2-x">${icon('wrench')} Autorizovaný servis</span></span><span class="top2-r">${F.stores.map(s=>`<a href="tel:${s.phone.replace(/\s/g,'')}">${s.city} <b>${s.phone}</b></a>`).join('')}</span></div></div>
  <header class="h2"><div class="w2 h2-in">${logo}
   <div class="search-wrap h2-search"><span>${icon('search')}</span><input type="search" placeholder="Hledejte stroj, typ nebo značku – např. „pěch", „EU 22", „kotouč 350"" aria-label="Hledat" data-search="#sr2"><div class="sr-box" id="sr2" hidden></div></div>
   <button class="h2-act cfg" type="button" data-cfg-open>${icon('sliders')}<span>Konfigurátor<small>kotoučů</small></span></button>
@@ -25,6 +25,7 @@ function shell(){
   <div class="mega2-panels">${D.mega.map(([g,items],i)=>`<div class="mega2-p" data-mpanel="${i}" ${i?'hidden':''}><h3>${g}</h3><div class="mega2-grid">${items.map(([slug,t,im,sub])=>`<a class="mega2-card" ${catHref(slug,t)}>${img(im,'')}<b>${t}</b>${sub?`<small>${sub.join(' · ')}</small>`:''}${slug?'<em>v ukázce</em>':''}</a>`).join('')}</div></div>`).join('')}
   <aside class="mega2-cfg">${img('s-rezani-s','')}<div><b>Nevíte, který kotouč?</b><p>Konfigurátor vybere za vás.</p><button class="btn primary sm" type="button" data-cfg-open>Spustit</button></div></aside></div></div></div></nav></header>
  <main id="main" tabindex="-1"></main>
+ ${heurekaTab()}
  <footer class="f2"><div class="w2">
   <div class="f2-top"><div>${logo.replace('logo2','logo2 light')}<p>Autorizovaný prodej, servis a půjčovna stavebních strojů a mechanizace již ${F.years} let. Olomouc a Brno.</p></div>
   ${F.stores.map(s=>`<div><h3>${s.city}</h3><p>${s.street}<br>${s.zip}</p><p><a href="tel:${s.phone.replace(/\s/g,'')}">${s.phone}</a><br><a href="mailto:${F.email}">${F.email}</a></p></div>`).join('')}
@@ -38,6 +39,11 @@ function shell(){
  document.addEventListener('click',e=>{if(!e.target.closest('.nav2'))closeMega();});
  $('[data-burger]').onclick=()=>{mp.hidden=!mp.hidden;};
  const h=$('.h2');addEventListener('scroll',()=>h.classList.toggle('scrolled',scrollY>40),{passive:true});}
+function heurekaTab(){const R=F.reviews,h=R.latest.filter(x=>x[2]==='Heureka');return `<aside class="hk2" tabindex="0" aria-label="Hodnocení obchodu na Heurece: ${R.heureka.pct} % zákazníků doporučuje">
+ <span class="hk2-tab">${brandImg('heureka','Ověřeno zákazníky – Heureka')}<span class="hk2-v"><b>${R.heureka.pct} %</b> Ověřeno zákazníky</span></span>
+ <div class="hk2-panel">${brandImg('heureka','Heureka – Ověřeno zákazníky','hk2-logo')}<div><p class="hk2-t">Ověřeno zákazníky</p><p class="hk2-n"><b>${R.heureka.pct} %</b> zákazníků doporučuje</p>${stars(5)}<p class="hk2-c">Obchod Manek.cz hodnotilo ${R.heureka.count} zákazníků</p></div>
+ <ul>${h.map(([n,d])=>`<li>${stars(5)}<b>${n}</b><small>${d}</small></li>`).join('')}</ul>
+ <p class="hk2-g">${brandImg('google','Google')} Google: <b>${R.google.pct} %</b> · ${R.google.count} hodnocení</p><a class="btn ghost sm" href="#" data-demo="Hodnocení na Heurece">Všechna hodnocení na Heurece</a></div></aside>`;}
 function closeMega(){const mp=$('.mega2');if(mp&&!mp.hidden){mp.hidden=true;$('[data-mega-btn]')?.setAttribute('aria-expanded','false');}}
 
 const crumbs=a=>`<nav class="crumbs2" aria-label="Drobečková navigace"><a href="#home">Úvod</a>${a.map((t,i)=>`<span>/</span>${i===a.length-1?`<b>${esc(t)}</b>`:`<a href="#home">${esc(t)}</a>`}`).join('')}</nav>`;
@@ -51,7 +57,7 @@ function home(){const tiles=[['vibracni-pechy','Hutnící technika','mm-pechy','
   <div class="hero2-txt"><p class="eyebrow2">Prodej · Servis · Půjčovna</p><h1>Stroje, které na&nbsp;stavbě obstojí.</h1><p>Autorizovaný partner Husqvarna, NORTON Clipper, HONDA a Atlas Copco. Poradíme, dodáme do druhého dne a postaráme se o servis – v Olomouci i v Brně.</p>
   <div class="search-wrap hero2-search">${icon('search')}<input type="search" placeholder="Co hledáte? Pěch, kotouč, elektrocentrála…" aria-label="Hledat v sortimentu" data-search="#sr3"><div class="sr-box" id="sr3" hidden></div></div>
   <p class="hero2-chips">Často hledané: <a href="#c/vibracni-pechy">Vibrační pěchy</a><a href="#c/kotouce-stolove">Kotouče na dlažbu</a><a href="#c/elektrocentraly-honda">Elektrocentrály Honda</a></p></div>
-  <ul class="hero2-stats"><li><b>${F.years}</b><span>let zkušeností</span></li><li><b>${F.reviews.heureka.pct} %</b><span>Heureka · ${F.reviews.heureka.count} hodnocení</span></li><li><b>24 h</b><span>expedice skladem</span></li></ul></div></section>
+  <div class="hero2-partners"><p>Autorizovaný prodej a servis</p><ul>${['husqvarna','norton','honda','atlas'].map(id=>{const b=D.brands.find(x=>x.id===id);return `<li>${brandImg(b.strip,b.name)}</li>`}).join('')}</ul></div></div></section>
  <section class="w2 sec2"><div class="head2"><h2>Sortiment</h2><a href="#" data-open-mega>Celý sortiment ${icon('arrow')}</a></div>
   <div class="tiles2">${tiles.map(([s,t,im,sub],i)=>`<a class="tile2 ${i<3?'big':''}" ${catHref(s,t)}>${img(im,'')}<span><b>${t}</b><small>${sub}</small></span>${s?'':'<em>brzy</em>'}</a>`).join('')}</div></section>
  <section class="cfgband2"><div class="w2 cfgband2-in"><div class="cfgband2-img">${img('s-rezani','Řezání betonové dlažby diamantovým kotoučem')}</div><div class="cfgband2-txt"><p class="eyebrow2">Konfigurátor kotoučů</p><h2>Správný kotouč za&nbsp;30 sekund</h2>
