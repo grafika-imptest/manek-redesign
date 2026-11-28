@@ -672,3 +672,30 @@ h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:.005em;line-heig
 .art2:hover .art2-img img,.shop2:hover .shop2-img img,.br2-c:hover .br2-img img{transform:scale(1.05)}
 .art2:hover h3 a{color:var(--brand)}.art2:hover .text2 svg{transform:translateX(4px)}.text2 svg{transition:transform .2s}
 @media (prefers-reduced-motion:reduce){.art2,.shop2,.baz2,.br2-c,.art2-img img,.shop2-img img,.br2-img img{transition:none}.art2:hover,.shop2:hover,.baz2:hover,.br2-c:hover{transform:none}}
+/* lišta záložek carouselu: celá tmavší, aktuální záložka ještě tmavší */
+.promo2-tabs{background:#e9edf3;border-bottom-color:#d3dae4}
+.promo2-tabs button{background:transparent;color:#4a5668;border-right-color:#d3dae4}
+.promo2-tabs button:first-child{border-left-color:#d3dae4}
+.promo2-tabs button:hover{background:#dfe5ed;color:var(--brand-ink)}
+.promo2-tabs button.on{background:#d2dae6;color:var(--brand-ink)}
+/* úvodní banner A: obsah na střed, video ve smyčce na pozadí (assets/video/hero.mp4; dokud chybí, zůstává fotka) */
+.hero2-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hero2:after{z-index:0;background:radial-gradient(ellipse at center,rgba(6,16,36,.55) 0%,rgba(6,16,36,.72) 60%,rgba(6,16,36,.85) 100%)}
+.hero2{align-items:center;min-height:clamp(560px,78vh,820px)}
+.hero2-in{grid-template-columns:1fr;justify-items:center;text-align:center;padding-top:70px;padding-bottom:50px;gap:34px}
+.hero2-txt{display:flex;flex-direction:column;align-items:center;max-width:900px}
+.hero2 h1{font-size:clamp(46px,6.4vw,104px)}
+.hero2-txt>p{margin-left:auto;margin-right:auto}
+.hero2-search{width:min(100%,680px)}
+.hero2-chips,.hero2-txt>.hero2-chips{justify-content:center}
+.hero2-partners{justify-self:center;align-self:center;width:auto;padding:14px 18px;text-align:center}
+.hero2-partners ul{grid-template-columns:repeat(4,minmax(110px,150px));justify-content:center}
+.hero2-partners li{height:58px}
+@media (max-width:700px){.hero2-partners ul{grid-template-columns:repeat(2,minmax(0,1fr))}.hero2-partners{width:100%}}
+@media (prefers-reduced-motion:reduce){.hero2-video{display:none}}
+/* video místo fotky: fotka jen při vypnutých animacích */
+@media (prefers-reduced-motion:no-preference){.hero2>picture{display:none}}
+.hero2-video{object-position:60% 50%}
+/* podtitulek banneru A na 2 řádky (věta na řádek) */
+.hero2-txt>p{max-width:none;font-size:clamp(16px,1.25vw,19px);text-wrap:balance}
+@media (max-width:900px){.hero2-txt>p .br-d{display:none}}
