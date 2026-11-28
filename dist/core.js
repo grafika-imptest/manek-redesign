@@ -8,7 +8,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const vat=n=>Math.round(n*1.21);
 const kc=n=>new Intl.NumberFormat('cs-CZ').format(Math.round(n))+' Kč';
 const kcOld=n=>new Intl.NumberFormat('de-DE').format(Math.round(n))+',- Kč'; // styl manek.cz: 69.215,- Kč
-const AV='4';
+const AV='9';
 const img=(n,alt='',cls='',sizes='')=>`<img src="./assets/m/${n}.webp?v=${AV}" alt="${esc(alt)}" ${cls?`class="${cls}"`:''} loading="lazy" decoding="async">`;
 const brandImg=(n,alt='',cls='')=>`<img src="./assets/brand/${n}.png?v=${AV}" alt="${esc(alt)}" ${cls?`class="${cls}"`:''}>`;
 const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
@@ -30,7 +30,8 @@ const icon=n=>({
  sliders:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>',
  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h7M8.5 14h4"/></svg>',
  truck:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></svg>',
- wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0 5 5L12 19a2.1 2.1 0 0 1-3-3l7.5-7.5"/><path d="M14.5 6.5 17 4l3 3-2.5 2.5"/></svg>',
+ wrench:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path transform="rotate(-45 12 12)" d="M1.64 10.7H4.2v2.6H1.64A3.6 3.6 0 0 0 8.39 13.2h7.22A3.6 3.6 0 0 0 22.36 13.3H19.8v-2.6h2.56A3.6 3.6 0 0 0 15.61 10.8H8.39A3.6 3.6 0 0 0 1.64 10.7z"/></svg>',
+ digger:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="17" width="13" height="4" rx="2"/><path d="M4 17v-5h5l2 3v2"/><path d="M11 14l4-8 5 4"/><path d="M20 10l1.8 4H17.5z"/></svg>',
  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>',
  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>',
  arrow:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
@@ -40,7 +41,17 @@ const icon=n=>({
 const stars=(n=5)=>`<span class="stars" aria-label="${n} z 5">${Array.from({length:5},(_,i)=>`<i class="${i<n?'on':''}">${icon('star')}</i>`).join('')}</span>`;
 
 /* ---------- patička: doprava po ČR a sociální sítě (obě verze) ---------- */
-const delivBand=(cls)=>`<section class="${cls}"><div class="${cls}-in"><div class="dv-map"><img src="./assets/brand/map.png?v=${AV}" alt="Mapa České republiky s prodejnami v Olomouci a Brně" class="dv-a"><img src="./assets/brand/map-hover.png?v=${AV}" alt="" class="dv-b" aria-hidden="true"></div><div class="dv-txt"><b>Dodáváme do celé ČR i na Slovensko</b><span>Produkty skladem <strong>odesíláme do 24 hodin</strong></span></div><ul class="dv-logos" aria-label="Dopravci a platby">${D.firm.carriers.map(([f,t])=>`<li><img src="./assets/brand/${f}.png?v=${AV}" alt="${t}"></li>`).join('')}</ul></div></section>`;
+const delivBand=(cls)=>`<section class="${cls}"><div class="${cls}-in"><div class="dv-map"><img src="./assets/brand/map-czsk.png?v=${AV}" alt="Mapa České republiky a Slovenska s prodejnami v Olomouci a Brně" class="dv-a"><img src="./assets/brand/map-hover-czsk.png?v=${AV}" alt="" class="dv-b" aria-hidden="true"></div><div class="dv-txt"><b>Dodáváme do celé ČR i na Slovensko</b><span>Produkty skladem <strong>odesíláme do 24 hodin</strong></span></div><ul class="dv-logos" aria-label="Dopravci a platby">${D.firm.carriers.map(([f,t])=>`<li><img src="./assets/brand/${f}.png?v=${AV}" alt="${t}"></li>`).join('')}</ul></div></section>`;
+/* loga značek: rozpoznání značky z textu / obrázku kategorie a vykreslení čipů s logy */
+const BR={husqvarna:['strip-7','Husqvarna'],norton:['strip-9','NORTON Clipper'],honda:['strip-4','HONDA'],medved:['strip-3','MEDVED'],atlas:['strip-6','Atlas Copco'],master:['strip-1','MASTER'],terma:['strip-2','TERMA']};
+const BR_RX=[[/husqvarna|dynapac/i,'husqvarna'],[/norton|clipper/i,'norton'],[/honda/i,'honda'],[/medved/i,'medved'],[/atlas/i,'atlas'],[/\bmaster\b/i,'master'],[/terma/i,'terma']];
+const brandsIn=t=>BR_RX.filter(([r])=>r.test(t||'')).map(([,b])=>b);
+const IMG_BR={'mm-pechy':['husqvarna'],'mm-desky':['husqvarna'],'mm-valce':['husqvarna'],'mm-vibratory':['husqvarna'],'mm-listy':['husqvarna'],'mm-kotouce':['norton','husqvarna'],'mm-korunky':['norton','husqvarna'],'mm-jadrove':['husqvarna'],'mm-pily-obklady':['norton'],'mm-stolove-pily':['norton','husqvarna'],'mm-stolove-husqvarna':['husqvarna'],'mm-rezace-norton':['norton'],'mm-rezace-husqvarna':['husqvarna'],'mm-rozbrusovaci':['husqvarna'],'e-eu22it':['honda','medved'],'e-eu10i':['honda'],'e-eu32i':['honda'],'mm-generatory':['atlas','medved'],'mm-kompresory':['atlas'],'mm-hydr-naradi':['atlas'],'mm-agregaty':['atlas'],'mm-odvlhcovace':['master'],'mm-topidla':['master'],'mm-rakety':['terma']};
+const brandsOfImg=n=>IMG_BR[n]||[];
+const brandsOfP=p=>{const c=D.categories[p.cat];return [...new Set([...(c&&c.brand?[c.brand]:[]),...brandsIn((p.group||'')+' '+(p.type||'')+' '+p.name)])];};
+const logos=(ids,cls='')=>{ids=[...new Set(ids)].filter(i=>BR[i]);return ids.length?`<span class="lgs ${cls}">${ids.map(id=>`<i title="${BR[id][1]}">${brandImg(BR[id][0],BR[id][1])}</i>`).join('')}</span>`:'';};
+/* platební možnosti – loga z patičky manek.cz */
+const payLogos=(cls)=>`<div class="${cls}"><small>Platit můžete</small><ul aria-label="Platební možnosti">${[['card-3','VISA'],['card-4','Mastercard'],['card-5','Komerční banka – MojePlatba'],['essox','ESSOX – nákup na splátky']].map(([f,t])=>`<li><img src="./assets/brand/${f}.png?v=${AV}" alt="${t}" title="${t}"></li>`).join('')}</ul></div>`;
 const socials=(cls)=>`<p class="${cls}">${D.firm.social.map(([t,u,ic])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="MANEK na ${t}"><img src="./assets/brand/${ic}.svg?v=${AV}" alt=""><span>${t}</span></a>`).join('')}</p>`;
 
 /* ---------- verze ---------- */
@@ -87,14 +98,17 @@ const pic=(svg)=>`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" str
 function cfgOpen(){Object.assign(CFG,{open:true,step:0,machine:'',material:'',diameter:0,silent:false});let m=$('#cfg');if(!m){m=document.createElement('div');m.id='cfg';document.body.appendChild(m);}
  m.className='cfg-overlay';m.hidden=false;document.body.classList.add('no-scroll');cfgDraw();requestAnimationFrame(()=>m.classList.add('in'));}
 function cfgClose(){const m=$('#cfg');if(!m)return;m.classList.remove('in');document.body.classList.remove('no-scroll');setTimeout(()=>m.hidden=true,300);}
+/* fotky strojů (z manek.cz, chybějící z Magnificu) a vzorky materiálů (Magnific) místo ikon */
+const CFG_IMG={uhlova:'c-uhlova',rozbrus:'mm-rozbrusovaci',obklad:'mm-pily-obklady',stolova:'mm-stolove-pily',kamen:'c-kamen',blokova:'mm-stolove-husqvarna',rezac:'mm-rezace-norton',jadrova:'mm-jadrove',brouseni:'c-brouseni'};
+const MAT_IMG={dlazba:'c-dlazba',beton:'c-beton',cihly:'c-cihly',zula:'c-zula',mramor:'c-mramor',keramika:'c-keramika'};
 function cfgDraw(){const m=$('#cfg');const steps=['Stroj','Materiál','Průměr','Výsledky'];const s=CFG.step;const C=D.configurator;
  const demo=CFG.machine&&CFG.machine!==C.demoMachine;
  const count=cfgResults().length;
  let body='';
  if(s===0)body=`<h3 class="cfg-q">Jakým strojem budete řezat?</h3><p class="cfg-hint">Vyberte jednu možnost. Další otázka se zobrazí sama.</p>
-  <div class="cfg-grid cfg-machines">${C.machines.map(([id,t,ic])=>`<button type="button" class="cfg-opt ${CFG.machine===id?'on':''}" data-cfg="machine" data-val="${id}"><span class="cfg-ic">${pic(MACHINE_SVG[ic])}</span><b>${t}</b>${id===C.demoMachine?'<em>nejčastější</em>':''}</button>`).join('')}</div>`;
+  <div class="cfg-grid cfg-machines">${C.machines.map(([id,t,ic])=>`<button type="button" class="cfg-opt ${CFG.machine===id?'on':''}" data-cfg="machine" data-val="${id}"><span class="cfg-ic">${CFG_IMG[id]?img(CFG_IMG[id],t,'cfg-photo'):pic(MACHINE_SVG[ic])}</span><b>${t}</b>${id===C.demoMachine?'<em>nejčastější</em>':''}</button>`).join('')}</div>`;
  if(s===1)body=`<h3 class="cfg-q">Co budete řezat?</h3><p class="cfg-hint">Podle materiálu vybereme typ segmentu a pojiva.</p>
-  <div class="cfg-grid cfg-mats">${C.materials.map(([id,t,sub])=>{const n=D.blades.filter(b=>b.mat.includes(id)).length;return `<button type="button" class="cfg-opt ${CFG.material===id?'on':''}" data-cfg="material" data-val="${id}" ${n?'':'disabled'}><span class="cfg-ic">${pic(MAT_SVG[id])}</span><b>${t}</b><small>${sub}</small><em class="cfg-n">${n} ${n===1?'kotouč':n<5?'kotouče':'kotoučů'}</em></button>`}).join('')}</div>`;
+  <div class="cfg-grid cfg-mats">${C.materials.map(([id,t,sub])=>{const n=D.blades.filter(b=>b.mat.includes(id)).length;return `<button type="button" class="cfg-opt ${CFG.material===id?'on':''}" data-cfg="material" data-val="${id}" ${n?'':'disabled'}><span class="cfg-ic">${MAT_IMG[id]?img(MAT_IMG[id],t,'cfg-photo'):pic(MAT_SVG[id])}</span><b>${t}</b><small>${sub}</small><em class="cfg-n">${n} ${n===1?'kotouč':n<5?'kotouče':'kotoučů'}</em></button>`}).join('')}</div>`;
  if(s===2){const ds=cfgDiameters();body=`<h3 class="cfg-q">Jaký průměr kotouče potřebujete?</h3><p class="cfg-hint">Průměr najdete na krytu pily nebo v návodu. Nevíte? Zvolte „nevím" a ukážeme všechny.</p>
   <div class="cfg-grid cfg-dias">${ds.map(d=>`<button type="button" class="cfg-opt cfg-dia ${CFG.diameter===d?'on':''}" data-cfg="diameter" data-val="${d}"><span class="cfg-disc" style="--s:${0.55+((d-300)/200)*0.45}"></span><b>${d} mm</b></button>`).join('')}<button type="button" class="cfg-opt cfg-dia" data-cfg="diameter" data-val="0"><span class="cfg-disc q">?</span><b>nevím</b></button></div>
   <label class="cfg-toggle"><input type="checkbox" data-cfg-silent ${CFG.silent?'checked':''}><span></span><b>Řežu v obytné zóně nebo v interiéru</b><small>doporučíme tiché kotouče SILENCIO (−9 až −15 dB)</small></label>`;}

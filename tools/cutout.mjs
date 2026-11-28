@@ -10,7 +10,7 @@ const DIR=fileURLToPath(new URL('../dist/assets/m/',import.meta.url)),BAK=fileUR
 mkdirSync(BAK,{recursive:true});
 const HARD=238,SOFT=212; // jas: nad HARD = pozadí, mezi SOFT a HARD = měkký okraj
 let n=0,skip=0;
-for(const f of readdirSync(DIR).filter(f=>f.endsWith('.webp')&&!f.startsWith('s-'))){
+for(const f of readdirSync(DIR).filter(f=>f.endsWith('.webp')&&!f.startsWith('s-')&&!f.startsWith('f-'))){
  const src=DIR+f,bak=BAK+f;if(!existsSync(bak))copyFileSync(src,bak);
  const {data,info}=await sharp(bak).ensureAlpha().raw().toBuffer({resolveWithObject:true});
  const W=info.width,H=info.height,px=W*H;const lum=new Uint8Array(px);
